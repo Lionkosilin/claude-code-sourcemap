@@ -1,0 +1,514 @@
+# Goal Completion Audit
+
+## Purpose
+Audit the active goal against current workspace evidence.
+
+## Source Facts
+- The active goal includes reverse-engineering documentation, per-file important functionality with lines, and gradual source structure cleanup.
+- `docs/04-file-index/source-file-inventory` indexes every `.ts` and `.tsx` source file with file role inference, public surface, dependency groups, and important line anchors.
+- `docs/04-file-index/source-function-index` indexes every `.ts` and `.tsx` source file for top-level declarations.
+- `docs/04-file-index/source-feature-line-index` indexes every `.ts` and `.tsx` source file for deeper feature/function/method anchors.
+- `docs/04-file-index/main-commander-index.md` indexes `main.tsx` Commander command registrations, option registrations, and action handlers by line.
+- `restored-src/src/tools.ts` has been split into a compatibility facade over `restored-src/src/tools/registry/*`.
+- `restored-src/src/commands.ts` has had availability and lookup helpers split into `restored-src/src/commands/registry/*`.
+- `restored-src/src/commands.ts` has had remote/bridge filtering split into `restored-src/src/commands/registry/remoteFiltering.ts`.
+- `restored-src/src/commands.ts` has had dynamic skill/plugin/workflow loading split into `restored-src/src/commands/registry/dynamicLoading.ts`.
+- `restored-src/src/commands.ts` has had skill selector helpers split into `restored-src/src/commands/registry/skillSelectors.ts`.
+- `restored-src/src/commands.ts` has had built-in command definitions split into `restored-src/src/commands/registry/builtInCommands.ts`.
+- `restored-src/src/main.tsx` has had deferred prefetch implementation split into `restored-src/src/startup/deferredPrefetches.ts`.
+- `restored-src/src/main.tsx` has had startup migration orchestration split into `restored-src/src/startup/migrations.ts`.
+- `restored-src/src/main.tsx` has had startup telemetry helpers split into `restored-src/src/startup/telemetry.ts`.
+- `restored-src/src/main.tsx` has had settings flag parsing split into `restored-src/src/startup/settingsFlags.ts`.
+- `restored-src/src/main.tsx` has had sorted Commander help configuration split into `restored-src/src/startup/commanderHelp.ts`.
+- `restored-src/src/main.tsx` has had root `claude` base option registration split into `restored-src/src/startup/rootOptions.ts`.
+- `restored-src/src/main.tsx` has had root action prompt/bare preflight split into `restored-src/src/startup/rootActionPreflight.ts`.
+- `restored-src/src/main.tsx` has had root action `--session-id` validation split into `restored-src/src/startup/sessionIdValidation.ts`.
+- `restored-src/src/main.tsx` has had root action file resource download setup split into `restored-src/src/startup/fileResourceDownloads.ts`.
+- `restored-src/src/main.tsx` has had root action prompt option preparation split into `restored-src/src/startup/promptOptions.ts`.
+- `restored-src/src/main.tsx` has had root action teammate prompt addendum composition split into `restored-src/src/startup/teammatePrompt.ts`.
+- `restored-src/src/main.tsx` has had root action permission mode preparation split into `restored-src/src/startup/permissionModePreparation.ts`.
+- `restored-src/src/main.tsx` has had initial dynamic MCP config preparation split into `restored-src/src/startup/dynamicMcpConfigPreparation.ts`.
+- `restored-src/src/main.tsx` has had Claude in Chrome setup split into `restored-src/src/startup/claudeInChromeSetup.ts`.
+- `restored-src/src/main.tsx` has had enterprise MCP compatibility validation split into `restored-src/src/startup/enterpriseMcpValidation.ts`.
+- `restored-src/src/main.tsx` has had Chicago/Computer Use MCP setup split into `restored-src/src/startup/chicagoMcpSetup.ts`.
+- `restored-src/src/main.tsx` has had channel flag parsing split into `restored-src/src/startup/channelFlags.ts`.
+- `restored-src/src/main.tsx` has had SDK SendUserMessage opt-in split into `restored-src/src/startup/sdkSendUserMessageOptIn.ts`.
+- `restored-src/src/main.tsx` has had tool permission context preparation split into `restored-src/src/startup/toolPermissionContextPreparation.ts`.
+- `restored-src/src/main.tsx` has had MCP config promise setup split into `restored-src/src/startup/mcpConfigPromises.ts`.
+- `restored-src/src/main.tsx` has had MCP config assembly split into `restored-src/src/startup/mcpConfigAssembly.ts`.
+- `restored-src/src/main.tsx` has had MCP resource prefetch promise assembly split into `restored-src/src/startup/mcpResourcePrefetch.ts`.
+- `restored-src/src/main.tsx` has had interactive startup `SessionStart` hook promise setup split into `restored-src/src/startup/interactiveSessionStartHooks.ts`.
+- `restored-src/src/main.tsx` has had continue-conversation cache clearing, recent conversation loading, resumed conversation processing, activation, telemetry, and REPL launch split into `restored-src/src/startup/continueConversationLaunch.ts`.
+- `restored-src/src/main.tsx` has had interactive direct-connect launch split into `restored-src/src/startup/directConnectLaunch.ts`.
+- `restored-src/src/main.tsx` has had fresh-session fallback pending hook handling, activation, mode persistence, initial-message preparation, and REPL launch split into `restored-src/src/startup/freshSessionLaunch.ts`.
+- `restored-src/src/main.tsx` has had fresh-session initial message preparation split into `restored-src/src/startup/freshSessionMessages.ts`.
+- `restored-src/src/main.tsx` has had resume launch-or-chooser dispatch split into `restored-src/src/startup/resumeLaunchDispatch.ts`.
+- `restored-src/src/main.tsx` has had `--remote` session creation and launch split into `restored-src/src/startup/remoteSessionLaunch.ts`.
+- `restored-src/src/main.tsx` has had `--teleport` resume handling split into `restored-src/src/startup/teleportResume.ts`.
+- `restored-src/src/main.tsx` has had ordinary resume input preparation split into `restored-src/src/startup/resumeInputPreparation.ts`.
+- `restored-src/src/main.tsx` has had ordinary resume source loading split into `restored-src/src/startup/resumeSourceLoading.ts`.
+- `restored-src/src/main.tsx` has had resume file download waiting split into `restored-src/src/startup/resumeFileDownloads.ts`.
+- `restored-src/src/main.tsx` has had final resume launch/chooser argument assembly split into `restored-src/src/startup/finalResumeDispatch.ts`.
+- `restored-src/src/main.tsx` has had thinking option and environment resolution split into `restored-src/src/startup/thinkingRuntime.ts`.
+- `restored-src/src/main.tsx` has had plugin startup bookkeeping split into `restored-src/src/startup/pluginStartupBookkeeping.ts`.
+- `restored-src/src/main.tsx` has had assistant viewer discovery, install/chooser flow, auth refresh, remote viewer config, and REPL launch split into `restored-src/src/startup/assistantViewerLaunch.ts`.
+- `restored-src/src/main.tsx` has had input/output validation split into `restored-src/src/startup/inputOutputValidation.ts`.
+- `restored-src/src/main.tsx` has had prompt/tool loading split into `restored-src/src/startup/promptToolLoading.ts`.
+- `restored-src/src/main.tsx` has had structured output handling split into `restored-src/src/startup/structuredOutput.ts`.
+- `restored-src/src/main.tsx` has had setup/bootstrap orchestration split into `restored-src/src/startup/setupBootstrap.ts`.
+- `restored-src/src/main.tsx` has had effective replay-user-message setup split into `restored-src/src/startup/replayUserMessages.ts`.
+- `restored-src/src/main.tsx` has had non-interactive environment/context/model prefetch work split into `restored-src/src/startup/nonInteractivePrefetch.ts`.
+- `restored-src/src/main.tsx` has had command and agent-definition promise joining split into `restored-src/src/startup/commandAgentJoin.ts`.
+- `restored-src/src/main.tsx` has had CLI `--agents` parsing and merge split into `restored-src/src/startup/cliAgentMerge.ts`.
+- `restored-src/src/main.tsx` has had main-thread agent selection split into `restored-src/src/startup/mainThreadAgentSelection.ts`.
+- `restored-src/src/main.tsx` has had selected-agent initial prompt and model fallback split into `restored-src/src/startup/mainThreadAgentPromptModel.ts`.
+- `restored-src/src/main.tsx` has had teammate custom/plugin agent prompt and memory telemetry split into `restored-src/src/startup/teammateCustomAgentPrompt.ts`.
+- `restored-src/src/main.tsx` has had pending custom-agent memory snapshot update handling split into `restored-src/src/startup/agentMemorySnapshotUpdate.ts`.
+- `restored-src/src/main.tsx` has had post-onboarding `/login` prompt clearing and auth refresh handling split into `restored-src/src/startup/postOnboardingAuthRefresh.ts`.
+- `restored-src/src/main.tsx` has had graceful-shutdown early-return guard split into `restored-src/src/startup/gracefulShutdownGuard.ts`.
+- `restored-src/src/main.tsx` has had startup background prefetch orchestration split into `restored-src/src/startup/startupBackgroundPrefetches.ts`.
+- `restored-src/src/main.tsx` has had interactive force-login organization validation split into `restored-src/src/startup/forceLoginOrgValidation.ts`.
+- `restored-src/src/main.tsx` has had interactive invalid-settings dialog handling split into `restored-src/src/startup/interactiveSettingsValidation.ts`.
+- `restored-src/src/main.tsx` has had non-interactive force-login organization validation split into `restored-src/src/startup/nonInteractiveForceLoginOrgValidation.ts`.
+- `restored-src/src/main.tsx` has had headless SessionStart hook pre-kick split into `restored-src/src/startup/headlessSessionStartHooks.ts`.
+- `restored-src/src/main.tsx` has had headless command/state/store preparation split into `restored-src/src/startup/headlessCommandStore.ts`.
+- `restored-src/src/main.tsx` has had post-store headless launch sequence split into `restored-src/src/startup/headlessLaunchSequence.ts`.
+- `restored-src/src/main.tsx` has had headless command filtering split into `restored-src/src/startup/headlessCommands.ts`.
+- `restored-src/src/main.tsx` has had headless initial state construction split into `restored-src/src/startup/headlessInitialState.ts`.
+- `restored-src/src/main.tsx` has had headless post-store permission checks split into `restored-src/src/startup/headlessPermissionChecks.ts`.
+- `restored-src/src/main.tsx` has had headless global-state setup split into `restored-src/src/startup/headlessGlobalState.ts`.
+- `restored-src/src/main.tsx` has had headless MCP incremental connection split into `restored-src/src/startup/headlessMcpConnect.ts`.
+- `restored-src/src/main.tsx` has had headless print runtime preparation split into `restored-src/src/startup/headlessPrintRuntime.ts`.
+- `restored-src/src/main.tsx` has had headless run options assembly split into `restored-src/src/startup/headlessRunOptions.ts`.
+- `restored-src/src/main.tsx` has had headless run invocation split into `restored-src/src/startup/headlessRunInvocation.ts`.
+- `restored-src/src/main.tsx` has had conditional root option registration split into `restored-src/src/startup/conditionalRootOptions.ts`.
+- `restored-src/src/main.tsx` has had `claude mcp` command registration split into `restored-src/src/startup/mcpCommands.ts`.
+- `restored-src/src/main.tsx` has had direct-connect `server`, `ssh <host> [dir]`, and `open <cc-url>` command registration split into `restored-src/src/startup/directConnectCommands.ts`.
+- `restored-src/src/main.tsx` has had `claude auth` command registration split into `restored-src/src/startup/authCommands.ts`.
+- `restored-src/src/main.tsx` has had `claude plugin` and marketplace command registration split into `restored-src/src/startup/pluginCommands.ts`.
+- `restored-src/src/main.tsx` has had `setup-token` and `agents` command registration split into `restored-src/src/startup/utilityCommands.ts`.
+- `restored-src/src/main.tsx` has had `auto-mode` command registration split into `restored-src/src/startup/autoModeCommands.ts`.
+- `restored-src/src/main.tsx` has had `remote-control` and `assistant` command registration split into `restored-src/src/startup/bridgeCommands.ts`.
+- `restored-src/src/main.tsx` has had `doctor` command registration split into `restored-src/src/startup/doctorCommand.ts`.
+- `restored-src/src/main.tsx` has had `update` command registration split into `restored-src/src/startup/updateCommand.ts`.
+- `restored-src/src/main.tsx` has had `install [target]` command registration split into `restored-src/src/startup/installCommand.ts`.
+- `restored-src/src/main.tsx` has had ant-only `up` and `rollback [target]` command registration split into `restored-src/src/startup/antVersionCommands.ts`.
+- `restored-src/src/main.tsx` has had ant-only `log`, `error`, `export`, `task`, and `completion <shell>` command registration split into `restored-src/src/startup/antMiscCommands.ts`.
+- `docs/04-file-index/root-options-index.md` indexes the moved root base options by line.
+- `docs/04-file-index/root-action-preflight-index.md` indexes the moved root action prompt/bare preflight by line.
+- `docs/04-file-index/session-id-validation-index.md` indexes the moved root action `--session-id` validation by line.
+- `docs/04-file-index/file-resource-downloads-index.md` indexes the moved root action file resource download setup by line.
+- `docs/04-file-index/prompt-options-index.md` indexes the moved root action prompt option preparation by line.
+- `docs/04-file-index/teammate-prompt-index.md` indexes the moved root action teammate prompt addendum composition by line.
+- `docs/04-file-index/permission-mode-preparation-index.md` indexes the moved root action permission mode preparation by line.
+- `docs/04-file-index/dynamic-mcp-config-preparation-index.md` indexes the moved initial dynamic MCP config preparation by line.
+- `docs/04-file-index/claude-in-chrome-setup-index.md` indexes the moved Claude in Chrome setup by line.
+- `docs/04-file-index/enterprise-mcp-validation-index.md` indexes the moved enterprise MCP compatibility validation by line.
+- `docs/04-file-index/chicago-mcp-setup-index.md` indexes the moved Chicago/Computer Use MCP setup by line.
+- `docs/04-file-index/channel-flags-index.md` indexes the moved channel flag parsing by line.
+- `docs/04-file-index/sdk-send-user-message-opt-in-index.md` indexes the moved SDK SendUserMessage opt-in by line.
+- `docs/04-file-index/tool-permission-context-preparation-index.md` indexes the moved tool permission context preparation by line.
+- `docs/04-file-index/mcp-config-promises-index.md` indexes the moved MCP config promise setup by line.
+- `docs/04-file-index/main-mcp-config-assembly-index.md` indexes the moved MCP config assembly by line.
+- `docs/04-file-index/main-mcp-resource-prefetch-index.md` indexes the moved MCP resource prefetch promise assembly by line.
+- `docs/04-file-index/main-interactive-session-start-hooks-index.md` indexes the moved interactive startup `SessionStart` hook promise setup by line.
+- `docs/04-file-index/main-continue-conversation-launch-index.md` indexes the moved continue-conversation launch by line.
+- `docs/04-file-index/main-direct-connect-launch-index.md` indexes the moved interactive direct-connect launch by line.
+- `docs/04-file-index/main-fresh-session-launch-index.md` indexes the moved fresh-session fallback launch by line.
+- `docs/04-file-index/main-fresh-session-messages-index.md` indexes the moved fresh-session initial message preparation by line.
+- `docs/04-file-index/main-resume-launch-dispatch-index.md` indexes the moved resume launch-or-chooser dispatch by line.
+- `docs/04-file-index/main-remote-session-launch-index.md` indexes the moved `--remote` session creation and launch by line.
+- `docs/04-file-index/main-teleport-resume-index.md` indexes the moved `--teleport` resume handling by line.
+- `docs/04-file-index/main-resume-input-preparation-index.md` indexes the moved ordinary resume input preparation by line.
+- `docs/04-file-index/main-resume-source-loading-index.md` indexes the moved ordinary resume source loading by line.
+- `docs/04-file-index/main-resume-file-download-wait-index.md` indexes the moved resume file download waiting by line.
+- `docs/04-file-index/main-final-resume-dispatch-index.md` indexes the moved final resume launch/chooser argument assembly by line.
+- `docs/04-file-index/main-thinking-runtime-index.md` indexes the moved thinking option and environment resolution by line.
+- `docs/04-file-index/main-plugin-startup-bookkeeping-index.md` indexes the moved plugin startup bookkeeping by line.
+- `docs/04-file-index/main-assistant-viewer-launch-index.md` indexes the moved assistant viewer launch by line.
+- `docs/04-file-index/input-output-validation-index.md` indexes the moved input/output validation by line.
+- `docs/04-file-index/prompt-tool-loading-index.md` indexes the moved prompt/tool loading by line.
+- `docs/04-file-index/structured-output-index.md` indexes the moved structured output handling by line.
+- `docs/04-file-index/setup-bootstrap-index.md` indexes the moved setup/bootstrap orchestration by line.
+- `docs/04-file-index/replay-user-messages-index.md` indexes the moved effective replay-user-message setup by line.
+- `docs/04-file-index/non-interactive-prefetch-index.md` indexes the moved non-interactive environment/context/model prefetch work by line.
+- `docs/04-file-index/command-agent-join-index.md` indexes the moved command and agent-definition promise joining by line.
+- `docs/04-file-index/cli-agent-merge-index.md` indexes the moved CLI `--agents` parsing and merge by line.
+- `docs/04-file-index/main-thread-agent-selection-index.md` indexes the moved main-thread agent selection by line.
+- `docs/04-file-index/main-agent-prompt-model-index.md` indexes the moved selected-agent initial prompt and model fallback by line.
+- `docs/04-file-index/main-teammate-custom-agent-prompt-index.md` indexes the moved teammate custom/plugin agent prompt and memory telemetry by line.
+- `docs/04-file-index/main-agent-memory-snapshot-index.md` indexes the moved pending custom-agent memory snapshot update handling by line.
+- `docs/04-file-index/main-post-onboarding-auth-refresh-index.md` indexes the moved post-onboarding auth refresh handling by line.
+- `docs/04-file-index/main-graceful-shutdown-guard-index.md` indexes the moved graceful-shutdown early-return guard by line.
+- `docs/04-file-index/main-startup-background-prefetches-index.md` indexes the moved startup background prefetch orchestration by line.
+- `docs/04-file-index/main-force-login-org-validation-index.md` indexes the moved interactive force-login organization validation by line.
+- `docs/04-file-index/main-interactive-settings-validation-index.md` indexes the moved interactive invalid-settings dialog handling by line.
+- `docs/04-file-index/main-non-interactive-force-login-org-validation-index.md` indexes the moved non-interactive force-login organization validation by line.
+- `docs/04-file-index/main-headless-session-start-hooks-index.md` indexes the moved headless SessionStart hook pre-kick by line.
+- `docs/04-file-index/main-headless-command-store-index.md` indexes the moved headless command/state/store preparation by line.
+- `docs/04-file-index/main-headless-launch-sequence-index.md` indexes the moved post-store headless launch sequence by line.
+- `docs/04-file-index/main-headless-commands-index.md` indexes the moved headless command filtering by line.
+- `docs/04-file-index/main-headless-initial-state-index.md` indexes the moved headless initial state construction by line.
+- `docs/04-file-index/main-headless-permission-checks-index.md` indexes the moved headless post-store permission checks by line.
+- `docs/04-file-index/main-headless-global-state-index.md` indexes the moved headless global-state setup by line.
+- `docs/04-file-index/main-headless-mcp-connect-index.md` indexes the moved headless MCP incremental connection by line.
+- `docs/04-file-index/main-headless-print-runtime-index.md` indexes the moved headless print runtime preparation by line.
+- `docs/04-file-index/main-headless-run-options-index.md` indexes the moved headless run options assembly by line.
+- `docs/04-file-index/main-headless-run-invocation-index.md` indexes the moved headless run invocation by line.
+- `docs/04-file-index/conditional-root-options-index.md` indexes the moved conditional root flags by line.
+- `docs/04-file-index/mcp-commander-index.md` indexes the moved MCP command registrations by line.
+- `docs/04-file-index/direct-connect-commander-index.md` indexes the moved direct-connect command registrations by line.
+- `docs/04-file-index/auth-commander-index.md` indexes the moved auth command registrations by line.
+- `docs/04-file-index/plugin-commander-index.md` indexes the moved plugin and marketplace command registrations by line.
+- `docs/04-file-index/utility-commander-index.md` indexes the moved setup-token and agents command registrations by line.
+- `docs/04-file-index/auto-mode-commander-index.md` indexes the moved auto-mode command registrations by line.
+- `docs/04-file-index/bridge-commander-index.md` indexes the moved bridge and assistant command registrations by line.
+- `docs/04-file-index/doctor-commander-index.md` indexes the moved doctor command registration by line.
+- `docs/04-file-index/update-commander-index.md` indexes the moved update command registration by line.
+- `docs/04-file-index/install-commander-index.md` indexes the moved install command registration by line.
+- `docs/04-file-index/ant-version-commander-index.md` indexes the moved ant-only up and rollback command registrations by line.
+- `docs/04-file-index/ant-misc-commander-index.md` indexes the moved ant-only log, error, export, task, and completion command registrations by line.
+
+## Key Files
+- `docs/04-file-index/source-file-inventory/README.md`
+- `docs/04-file-index/source-feature-line-index/README.md`
+- `docs/04-file-index/source-function-index/README.md`
+- `docs/04-file-index/main-commander-index.md`
+- `docs/04-file-index/root-options-index.md`
+- `docs/04-file-index/root-action-preflight-index.md`
+- `docs/04-file-index/session-id-validation-index.md`
+- `docs/04-file-index/file-resource-downloads-index.md`
+- `docs/04-file-index/prompt-options-index.md`
+- `docs/04-file-index/teammate-prompt-index.md`
+- `docs/04-file-index/permission-mode-preparation-index.md`
+- `docs/04-file-index/dynamic-mcp-config-preparation-index.md`
+- `docs/04-file-index/claude-in-chrome-setup-index.md`
+- `docs/04-file-index/enterprise-mcp-validation-index.md`
+- `docs/04-file-index/chicago-mcp-setup-index.md`
+- `docs/04-file-index/channel-flags-index.md`
+- `docs/04-file-index/main-mcp-config-assembly-index.md`
+- `docs/04-file-index/main-mcp-resource-prefetch-index.md`
+- `docs/04-file-index/main-interactive-session-start-hooks-index.md`
+- `docs/04-file-index/main-continue-conversation-launch-index.md`
+- `docs/04-file-index/main-direct-connect-launch-index.md`
+- `docs/04-file-index/main-fresh-session-launch-index.md`
+- `docs/04-file-index/main-fresh-session-messages-index.md`
+- `docs/04-file-index/main-resume-launch-dispatch-index.md`
+- `docs/04-file-index/main-remote-session-launch-index.md`
+- `docs/04-file-index/main-assistant-viewer-launch-index.md`
+- `docs/04-file-index/main-teleport-resume-index.md`
+- `docs/04-file-index/main-resume-input-preparation-index.md`
+- `docs/04-file-index/main-resume-source-loading-index.md`
+- `docs/04-file-index/main-resume-file-download-wait-index.md`
+- `docs/04-file-index/main-final-resume-dispatch-index.md`
+- `docs/04-file-index/main-thinking-runtime-index.md`
+- `docs/04-file-index/main-plugin-startup-bookkeeping-index.md`
+- `docs/04-file-index/input-output-validation-index.md`
+- `docs/04-file-index/prompt-tool-loading-index.md`
+- `docs/04-file-index/structured-output-index.md`
+- `docs/04-file-index/setup-bootstrap-index.md`
+- `docs/04-file-index/replay-user-messages-index.md`
+- `docs/04-file-index/non-interactive-prefetch-index.md`
+- `docs/04-file-index/command-agent-join-index.md`
+- `docs/04-file-index/cli-agent-merge-index.md`
+- `docs/04-file-index/main-thread-agent-selection-index.md`
+- `docs/04-file-index/main-agent-prompt-model-index.md`
+- `docs/04-file-index/main-teammate-custom-agent-prompt-index.md`
+- `docs/04-file-index/main-agent-memory-snapshot-index.md`
+- `docs/04-file-index/main-post-onboarding-auth-refresh-index.md`
+- `docs/04-file-index/main-graceful-shutdown-guard-index.md`
+- `docs/04-file-index/main-startup-background-prefetches-index.md`
+- `docs/04-file-index/main-force-login-org-validation-index.md`
+- `docs/04-file-index/main-interactive-settings-validation-index.md`
+- `docs/04-file-index/main-non-interactive-force-login-org-validation-index.md`
+- `docs/04-file-index/main-headless-session-start-hooks-index.md`
+- `docs/04-file-index/main-headless-command-store-index.md`
+- `docs/04-file-index/main-headless-launch-sequence-index.md`
+- `docs/04-file-index/main-headless-commands-index.md`
+- `docs/04-file-index/main-headless-initial-state-index.md`
+- `docs/04-file-index/main-headless-permission-checks-index.md`
+- `docs/04-file-index/main-headless-global-state-index.md`
+- `docs/04-file-index/main-headless-mcp-connect-index.md`
+- `docs/04-file-index/main-headless-print-runtime-index.md`
+- `docs/04-file-index/main-headless-run-options-index.md`
+- `docs/04-file-index/main-headless-run-invocation-index.md`
+- `docs/04-file-index/conditional-root-options-index.md`
+- `docs/04-file-index/mcp-commander-index.md`
+- `docs/04-file-index/direct-connect-commander-index.md`
+- `docs/04-file-index/auth-commander-index.md`
+- `docs/04-file-index/plugin-commander-index.md`
+- `docs/04-file-index/utility-commander-index.md`
+- `docs/04-file-index/auto-mode-commander-index.md`
+- `docs/04-file-index/bridge-commander-index.md`
+- `docs/04-file-index/doctor-commander-index.md`
+- `docs/04-file-index/update-commander-index.md`
+- `docs/04-file-index/install-commander-index.md`
+- `docs/04-file-index/ant-version-commander-index.md`
+- `docs/04-file-index/ant-misc-commander-index.md`
+- `docs/05-refactor-plans/refactor-roadmap.md`
+- `docs/05-refactor-plans/main-tsx-split-plan.md`
+- `docs/05-refactor-plans/commands-ts-split-plan.md`
+- `docs/05-refactor-plans/tools-ts-split-plan.md`
+- `docs/00-meta/tools-registry-split-technical-2026-06-07.md`
+- `docs/00-meta/commands-registry-split-technical-2026-06-07.md`
+- `docs/00-meta/commands-remote-filtering-split-technical-2026-06-07.md`
+- `docs/00-meta/commands-dynamic-loading-split-technical-2026-06-07.md`
+- `docs/00-meta/commands-skill-selectors-split-technical-2026-06-07.md`
+- `docs/00-meta/commands-built-in-definitions-split-technical-2026-06-07.md`
+- `docs/00-meta/main-deferred-prefetch-split-technical-2026-06-07.md`
+- `docs/00-meta/main-migrations-split-technical-2026-06-07.md`
+- `docs/00-meta/main-startup-telemetry-split-technical-2026-06-07.md`
+- `docs/00-meta/main-settings-flags-split-technical-2026-06-07.md`
+- `docs/00-meta/main-commander-help-split-technical-2026-06-07.md`
+- `docs/00-meta/main-root-options-split-technical-2026-06-07.md`
+- `docs/00-meta/main-root-action-preflight-split-technical-2026-06-07.md`
+- `docs/00-meta/main-session-id-validation-split-technical-2026-06-07.md`
+- `docs/00-meta/main-file-resource-downloads-split-technical-2026-06-07.md`
+- `docs/00-meta/main-prompt-options-split-technical-2026-06-07.md`
+- `docs/00-meta/main-teammate-prompt-split-technical-2026-06-07.md`
+- `docs/00-meta/main-permission-mode-split-technical-2026-06-07.md`
+- `docs/00-meta/main-dynamic-mcp-config-split-technical-2026-06-07.md`
+- `docs/00-meta/main-claude-in-chrome-setup-split-technical-2026-06-07.md`
+- `docs/00-meta/main-enterprise-mcp-validation-split-technical-2026-06-07.md`
+- `docs/00-meta/main-chicago-mcp-setup-split-technical-2026-06-07.md`
+- `docs/00-meta/main-channel-flags-split-technical-2026-06-07.md`
+- `docs/00-meta/main-mcp-config-assembly-split-technical-2026-06-07.md`
+- `docs/00-meta/main-mcp-resource-prefetch-split-technical-2026-06-07.md`
+- `docs/00-meta/main-interactive-session-start-hooks-split-technical-2026-06-07.md`
+- `docs/00-meta/main-direct-connect-launch-split-technical-2026-06-07.md`
+- `docs/00-meta/main-fresh-session-messages-split-technical-2026-06-07.md`
+- `docs/00-meta/main-resume-launch-dispatch-split-technical-2026-06-07.md`
+- `docs/00-meta/main-input-output-validation-split-technical-2026-06-07.md`
+- `docs/00-meta/main-prompt-tool-loading-split-technical-2026-06-07.md`
+- `docs/00-meta/main-structured-output-split-technical-2026-06-07.md`
+- `docs/00-meta/main-setup-bootstrap-split-technical-2026-06-07.md`
+- `docs/00-meta/main-replay-user-messages-split-technical-2026-06-07.md`
+- `docs/00-meta/main-non-interactive-prefetch-split-technical-2026-06-07.md`
+- `docs/00-meta/main-command-agent-join-split-technical-2026-06-07.md`
+- `docs/00-meta/main-cli-agent-merge-split-technical-2026-06-07.md`
+- `docs/00-meta/main-thread-agent-selection-split-technical-2026-06-07.md`
+- `docs/00-meta/main-agent-prompt-model-split-technical-2026-06-07.md`
+- `docs/00-meta/main-teammate-custom-agent-prompt-split-technical-2026-06-07.md`
+- `docs/00-meta/main-agent-memory-snapshot-split-technical-2026-06-07.md`
+- `docs/00-meta/main-post-onboarding-auth-refresh-split-technical-2026-06-07.md`
+- `docs/00-meta/main-graceful-shutdown-guard-split-technical-2026-06-07.md`
+- `docs/00-meta/main-startup-background-prefetches-split-technical-2026-06-07.md`
+- `docs/00-meta/main-force-login-org-validation-split-technical-2026-06-07.md`
+- `docs/00-meta/main-interactive-settings-validation-split-technical-2026-06-07.md`
+- `docs/00-meta/main-non-interactive-force-login-org-validation-split-technical-2026-06-07.md`
+- `docs/00-meta/main-headless-session-start-hooks-split-technical-2026-06-07.md`
+- `docs/00-meta/main-headless-command-store-split-technical-2026-06-07.md`
+- `docs/00-meta/main-headless-launch-sequence-split-technical-2026-06-07.md`
+- `docs/00-meta/main-headless-commands-split-technical-2026-06-07.md`
+- `docs/00-meta/main-headless-initial-state-split-technical-2026-06-07.md`
+- `docs/00-meta/main-headless-permission-checks-split-technical-2026-06-07.md`
+- `docs/00-meta/main-headless-global-state-split-technical-2026-06-07.md`
+- `docs/00-meta/main-headless-mcp-connect-split-technical-2026-06-07.md`
+- `docs/00-meta/main-headless-print-runtime-split-technical-2026-06-07.md`
+- `docs/00-meta/main-headless-run-options-split-technical-2026-06-07.md`
+- `docs/00-meta/main-headless-run-invocation-split-technical-2026-06-07.md`
+- `docs/00-meta/main-conditional-root-options-split-technical-2026-06-07.md`
+- `docs/00-meta/main-mcp-commands-split-technical-2026-06-07.md`
+- `docs/00-meta/main-direct-connect-commands-split-technical-2026-06-07.md`
+- `docs/00-meta/main-auth-commands-split-technical-2026-06-07.md`
+- `docs/00-meta/main-plugin-commands-split-technical-2026-06-07.md`
+- `docs/00-meta/main-utility-commands-split-technical-2026-06-07.md`
+- `docs/00-meta/main-auto-mode-commands-split-technical-2026-06-07.md`
+- `docs/00-meta/main-bridge-commands-split-technical-2026-06-07.md`
+- `docs/00-meta/main-doctor-command-split-technical-2026-06-07.md`
+- `docs/00-meta/main-update-command-split-technical-2026-06-07.md`
+- `docs/00-meta/main-install-command-split-technical-2026-06-07.md`
+- `docs/00-meta/main-ant-version-commands-split-technical-2026-06-07.md`
+- `docs/00-meta/main-ant-misc-commands-split-technical-2026-06-07.md`
+
+## Main Interfaces
+No runtime interfaces changed during the documentation/indexing work.
+
+## Runtime Flow
+No product runtime flow changed.
+
+## Dependencies
+Evidence depends on generated docs and verification command output.
+
+## Risks
+- The generated indexes are navigation aids, not compiler-grade semantic analysis.
+- The broader source-splitting goal remains incomplete until `restored-src/src` is refactored in small compatible steps and verified.
+
+## Refactor Notes
+Requirement audit:
+
+- ✅ Standard documentation categories exist under `docs`.
+- ✅ Core subsystem reverse-engineering docs exist.
+- ✅ Every `.ts` and `.tsx` file under `restored-src/src` appears in the generated source-file inventory with role inference, public surface, dependency groups, and important line anchors.
+- ✅ Every `.ts` and `.tsx` file under `restored-src/src` appears in the compact source-function index.
+- ✅ Every `.ts` and `.tsx` file under `restored-src/src` appears in the deeper source-feature-line index.
+- ✅ `main.tsx` Commander command, option, and action handler registrations have a generated line index.
+- ✅ Generated feature anchors include source line numbers and were validated against source lines.
+- ✅ Future split plans exist for `main.tsx`, `commands.ts`, and `tools.ts`.
+- ✅ `tools.ts` has been split into focused registry modules while preserving facade exports.
+- ✅ `commands.ts` availability and lookup helpers have been split into focused registry modules while preserving facade exports.
+- ✅ `commands.ts` remote/bridge filtering helpers have been split into a focused registry module while preserving facade exports.
+- ✅ `commands.ts` dynamic skill/plugin/workflow loading has been split into a focused registry module while preserving facade exports.
+- ✅ `commands.ts` skill selector helpers have been split into a focused registry module while preserving facade exports.
+- ✅ `commands.ts` built-in command definitions have been split into a focused registry module while preserving facade exports.
+- ✅ `main.tsx` deferred prefetch implementation has been split into a focused startup module while preserving facade exports.
+- ✅ `main.tsx` startup migration orchestration has been split into a focused startup module while preserving facade exports.
+- ✅ `main.tsx` startup telemetry helpers have been split into a focused startup module while preserving facade exports.
+- ✅ `main.tsx` settings flag parsing has been split into a focused startup module while preserving facade exports.
+- ✅ `main.tsx` sorted Commander help configuration has been split into a focused startup module while preserving facade exports.
+- ✅ `main.tsx` root `claude` base option registration has been split into a focused startup module while preserving facade exports.
+- ✅ `main.tsx` root action prompt/bare preflight has been split into a focused startup module while preserving facade exports.
+- ✅ `main.tsx` root action `--session-id` validation has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` root action file resource download setup has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` root action prompt option preparation has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` root action teammate prompt addendum composition has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` root action permission mode preparation has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` initial dynamic MCP config preparation has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` Claude in Chrome setup has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` enterprise MCP compatibility validation has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` Chicago/Computer Use MCP setup has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` channel flag parsing has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` SDK SendUserMessage opt-in has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` tool permission context preparation has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` MCP config promise setup has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` MCP config assembly has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` MCP resource prefetch promise assembly has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` interactive direct-connect launch has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` interactive startup `SessionStart` hook promise setup has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` continue-conversation launch has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` fresh-session fallback launch has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` fresh-session initial message preparation has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` resume launch-or-chooser dispatch has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` `--remote` session creation and launch has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` `--teleport` resume handling has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` ordinary resume input preparation has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` ordinary resume source loading has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` resume file download waiting has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` final resume launch/chooser argument assembly has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` thinking option and environment resolution has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` plugin startup bookkeeping has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` assistant viewer launch has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` input/output validation has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` prompt/tool loading has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` structured output handling has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` setup/bootstrap orchestration has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` effective replay-user-message setup has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` non-interactive environment/context/model prefetch work has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` command and agent-definition promise joining has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` CLI `--agents` parsing and merge has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` main-thread agent selection has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` selected-agent initial prompt and model fallback has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` teammate custom/plugin agent prompt and memory telemetry has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` pending custom-agent memory snapshot update handling has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` post-onboarding `/login` prompt clearing and auth refresh handling has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` graceful-shutdown early-return guard has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` startup background prefetch orchestration has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` interactive force-login organization validation has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` interactive invalid-settings dialog handling has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` non-interactive force-login organization validation has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` headless SessionStart hook pre-kick has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` headless command/state/store preparation has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` post-store headless launch sequence has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` headless command filtering has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` headless initial state construction has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` headless post-store permission checks have been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` headless global-state setup has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` headless MCP incremental connection has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` headless print runtime preparation has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` headless run options assembly has been split into a focused startup module while preserving behavior.
+- ✅ `main.tsx` headless run invocation has been split into a focused startup module while preserving fire-and-forget behavior.
+- ✅ `main.tsx` conditional root option registration has been split into a focused startup module while preserving facade exports.
+- ✅ `main.tsx` `claude mcp` command registration has been split into a focused startup module while preserving facade exports.
+- ✅ `main.tsx` direct-connect `server`, `ssh <host> [dir]`, and `open <cc-url>` command registration has been split into a focused startup module while preserving facade exports.
+- ✅ `main.tsx` `claude auth` command registration has been split into a focused startup module while preserving facade exports.
+- ✅ `main.tsx` `claude plugin` and marketplace command registration has been split into a focused startup module while preserving facade exports.
+- ✅ `main.tsx` `setup-token` and `agents` command registration has been split into a focused startup module while preserving facade exports.
+- ✅ `main.tsx` `auto-mode` command registration has been split into a focused startup module while preserving facade exports.
+- ✅ `main.tsx` `remote-control` and `assistant` command registration has been split into a focused startup module while preserving facade exports.
+- ✅ `main.tsx` `doctor` command registration has been split into a focused startup module while preserving facade exports.
+- ✅ `main.tsx` `update` command registration has been split into a focused startup module while preserving facade exports.
+- ✅ `main.tsx` `install [target]` command registration has been split into a focused startup module while preserving facade exports.
+- ✅ `main.tsx` ant-only `up` and `rollback [target]` command registration has been split into a focused startup module while preserving facade exports.
+- ✅ `main.tsx` ant-only `log`, `error`, `export`, `task`, and `completion <shell>` command registration has been split into a focused startup module while preserving facade exports.
+- ✅ Moved root base options have a dedicated line index.
+- ✅ Moved root action prompt/bare preflight has a dedicated line index.
+- ✅ Moved root action `--session-id` validation has a dedicated line index.
+- ✅ Moved root action file resource download setup has a dedicated line index.
+- ✅ Moved root action prompt option preparation has a dedicated line index.
+- ✅ Moved root action teammate prompt addendum composition has a dedicated line index.
+- ✅ Moved root action permission mode preparation has a dedicated line index.
+- ✅ Moved initial dynamic MCP config preparation has a dedicated line index.
+- ✅ Moved Claude in Chrome setup has a dedicated line index.
+- ✅ Moved enterprise MCP compatibility validation has a dedicated line index.
+- ✅ Moved Chicago/Computer Use MCP setup has a dedicated line index.
+- ✅ Moved channel flag parsing has a dedicated line index.
+- ✅ Moved SDK SendUserMessage opt-in has a dedicated line index.
+- ✅ Moved tool permission context preparation has a dedicated line index.
+- ✅ Moved MCP config promise setup has a dedicated line index.
+- ✅ Moved MCP config assembly has a dedicated line index.
+- ✅ Moved MCP resource prefetch promise assembly has a dedicated line index.
+- ✅ Moved interactive direct-connect launch has a dedicated line index.
+- ✅ Moved interactive startup `SessionStart` hook promise setup has a dedicated line index.
+- ✅ Moved continue-conversation launch has a dedicated line index.
+- ✅ Moved fresh-session fallback launch has a dedicated line index.
+- ✅ Moved fresh-session initial message preparation has a dedicated line index.
+- ✅ Moved resume launch-or-chooser dispatch has a dedicated line index.
+- ✅ Moved `--remote` session creation and launch has a dedicated line index.
+- ✅ Moved `--teleport` resume handling has a dedicated line index.
+- ✅ Moved ordinary resume input preparation has a dedicated line index.
+- ✅ Moved ordinary resume source loading has a dedicated line index.
+- ✅ Moved resume file download waiting has a dedicated line index.
+- ✅ Moved final resume launch/chooser argument assembly has a dedicated line index.
+- ✅ Moved thinking option and environment resolution has a dedicated line index.
+- ✅ Moved plugin startup bookkeeping has a dedicated line index.
+- ✅ Moved assistant viewer launch has a dedicated line index.
+- ✅ Moved input/output validation has a dedicated line index.
+- ✅ Moved prompt/tool loading has a dedicated line index.
+- ✅ Moved structured output handling has a dedicated line index.
+- ✅ Moved setup/bootstrap orchestration has a dedicated line index.
+- ✅ Moved effective replay-user-message setup has a dedicated line index.
+- ✅ Moved non-interactive environment/context/model prefetch work has a dedicated line index.
+- ✅ Moved command and agent-definition promise joining has a dedicated line index.
+- ✅ Moved CLI `--agents` parsing and merge has a dedicated line index.
+- ✅ Moved main-thread agent selection has a dedicated line index.
+- ✅ Moved selected-agent initial prompt and model fallback has a dedicated line index.
+- ✅ Moved teammate custom/plugin agent prompt and memory telemetry has a dedicated line index.
+- ✅ Moved pending custom-agent memory snapshot update handling has a dedicated line index.
+- ✅ Moved post-onboarding auth refresh handling has a dedicated line index.
+- ✅ Moved graceful-shutdown early-return guard has a dedicated line index.
+- ✅ Moved startup background prefetch orchestration has a dedicated line index.
+- ✅ Moved interactive force-login org validation has a dedicated line index.
+- ✅ Moved interactive invalid-settings dialog handling has a dedicated line index.
+- ✅ Moved non-interactive force-login org validation has a dedicated line index.
+- ✅ Moved headless SessionStart hook pre-kick has a dedicated line index.
+- ✅ Moved headless command/state/store preparation has a dedicated line index.
+- ✅ Moved post-store headless launch sequence has a dedicated line index.
+- ✅ Moved headless command filtering has a dedicated line index.
+- ✅ Moved headless initial state construction has a dedicated line index.
+- ✅ Moved headless post-store permission checks have a dedicated line index.
+- ✅ Moved headless global-state setup has a dedicated line index.
+- ✅ Moved headless MCP incremental connection has a dedicated line index.
+- ✅ Moved headless print runtime preparation has a dedicated line index.
+- ✅ Moved headless run options assembly has a dedicated line index.
+- ✅ Moved headless run invocation has a dedicated line index.
+- ✅ Moved conditional root flags have a dedicated line index.
+- ✅ Moved MCP command registrations have a dedicated line index.
+- ✅ Moved direct-connect command registrations have a dedicated line index.
+- ✅ Moved auth command registrations have a dedicated line index.
+- ✅ Moved plugin and marketplace command registrations have a dedicated line index.
+- ✅ Moved setup-token and agents command registrations have a dedicated line index.
+- ✅ Moved auto-mode command registrations have a dedicated line index.
+- ✅ Moved bridge and assistant command registrations have a dedicated line index.
+- ✅ Moved doctor command registration has a dedicated line index.
+- ✅ Moved update command registration has a dedicated line index.
+- ✅ Moved install command registration has a dedicated line index.
+- ✅ Moved ant-only up and rollback command registrations have a dedicated line index.
+- ✅ Moved ant-only log, error, export, task, and completion command registrations have a dedicated line index.
+- ✅ Source indexes and source inventory were regenerated and verified after source splits.
+- ✅ Larger `commands.ts` built-in command-list and feature-gated command definition extraction is complete at the first compatible module boundary.
+- ❌ Larger `main.tsx` root action extraction remains incomplete beyond the completed option, subcommand registration, root action preflight, session-id validation, file resource download setup, prompt option preparation, teammate prompt, permission mode, dynamic MCP config, Claude in Chrome setup, enterprise MCP validation, Chicago MCP setup, channel flag parsing, SDK SendUserMessage opt-in, tool permission context, MCP config promise, MCP config assembly, MCP resource prefetch, interactive startup SessionStart hook, continue-conversation launch, direct-connect launch, fresh-session fallback launch, fresh-session initial message preparation, resume launch-or-chooser dispatch, remote session launch, assistant viewer launch, teleport resume, resume input preparation, resume source loading, resume file download waiting, final resume launch/chooser argument assembly, thinking option and environment resolution, plugin startup bookkeeping, input/output validation, prompt/tool loading, structured output, setup/bootstrap, replay-user-message setup, non-interactive prefetch, command/agent join, CLI-agent merge, main-thread agent selection, selected-agent prompt/model, teammate custom-agent prompt, agent memory snapshot update, post-onboarding auth refresh, graceful-shutdown guard, startup background prefetch, interactive force-login org validation, interactive invalid-settings dialog handling, non-interactive force-login org validation, headless SessionStart hook pre-kick, headless command/state/store preparation, post-store headless launch sequence, headless command filtering, headless initial state, headless permission check, headless global state, headless MCP connection, headless print runtime, headless run options, and headless run invocation splits. SSH launch should wait until the missing `./ssh/createSSHSession.js` dynamic-import source/signature gap is resolved.
+- ❌ Runtime/build verification remains limited because no local TypeScript config/compiler command is available.
+
+## Open Questions
+- Whether SSH launch can be split safely after resolving the missing `./ssh/createSSHSession.js` dynamic-import source/signature gap.
+- Which smoke test should be considered sufficient for startup and registry refactors.
